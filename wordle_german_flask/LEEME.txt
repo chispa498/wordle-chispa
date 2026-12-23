@@ -1,0 +1,21 @@
+WORDLE - GERMAN (Flask)
+
+1) Instalar Python desde https://www.python.org/downloads/
+2) Abrir esta carpeta en VS Code.
+3) Abrir Terminal > New Terminal.
+4) Ejecutar: py -m venv .venv
+5) Activar el entorno:
+   Windows PowerShell: .venv\Scripts\Activate.ps1
+   Si no funciona, probar: .venv\Scripts\activate.bat
+6) Instalar Flask: py -m pip install -r requirements.txt
+7) Ejecutar: py app.py
+8) Abrir en el navegador: http://127.0.0.1:5000
+
+Para publicarlo:
+- Subir estos archivos a un repositorio de GitHub.
+- En Render, crear un nuevo Web Service conectado al repositorio.
+- Build command: pip install -r requirements.txt
+- Start command: gunicorn app:app
+- Render asignará una URL pública.
+
+Nota: el servidor de desarrollo de app.py es para probar localmente. Para publicar se usa Gunicorn.

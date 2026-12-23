@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WORDLE - Adiviná tu amigo invisible</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 14px;
+      display: flex; justify-content: center; align-items: center;
+      background: #202124; color: white; font-family: Arial, sans-serif;
+    }
+    main { width: min(100%, 410px); text-align: center; }
+    h1 { margin: 0 0 7px; font-size: 2.25rem; letter-spacing: 3px; }
+    .sub { color: #d6d6d6; margin: 0 0 20px; }
+    .board {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      gap: 7px; margin: 0 auto 20px;
+    }
+    .tile {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      border: 2px solid #55575a; background: #303134;
+      font-size: clamp(1.15rem, 6vw, 1.8rem); font-weight: bold;
+    }
+    .verde { background: #538d4e; border-color: #538d4e; }
+    .naranja { background: #b59f3b; border-color: #b59f3b; }
+    .gris { background: #55575a; border-color: #55575a; }
+    form.jugar { display: flex; gap: 8px; justify-content: center; }
+    input {
+      width: 190px; min-width: 0; padding: 12px 8px;
+      border: 2px solid #777; border-radius: 5px;
+      font-size: 1.1rem; text-align: center; text-transform: uppercase;
+    }
+    button {
+      padding: 12px 14px; border: 0; border-radius: 5px;
+      background: #538d4e; color: white; font-weight: bold; cursor: pointer;
+    }
+    button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+    .mensaje { min-height: 26px; margin: 15px 0; font-weight: bold; }
+    .leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; color: #ddd; font-size: .82rem; }
+    .cuadrito { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; }
+    .reiniciar { margin-top: 18px; background: #45474a; }
+    .nota { color: #aaa; font-size: .78rem; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>WORDLE</h1>
+  <p class="sub">Adiviná tu amigo invisible</p>
+
+  <section class="board" aria-label="Tablero de cinco intentos">
+    {% for intento in intentos %}
+      {% for i in range(6) %}
+        <div class="tile {{ intento.colores[i] }}">{{ intento.palabra[i] }}</div>
+      {% endfor %}
+    {% endfor %}
+    {% for fila in range(filas_vacias) %}
+      {% for columna in range(6) %}
+        <div class="tile"></div>
+      {% endfor %}
+    {% endfor %}
+  </section>
+
+  <form class="jugar" method="POST">
+    <input name="palabra" type="text" maxlength="6" minlength="6"
+           placeholder="6 LETRAS" autocomplete="off"
+           autocapitalize="characters" pattern="[A-Za-z]{6}"
+           title="Escribí exactamente 6 letras" required
+           {% if terminado %}disabled{% endif %}>
+    <button type="submit" {% if terminado %}disabled{% endif %}>PROBAR</button>
+  </form>
+
+  <p class="mensaje" role="status">{{ mensaje }}</p>
+
+  <div class="leyenda">
+    <span><i class="cuadrito verde"></i>Correcta</span>
+    <span><i class="cuadrito naranja"></i>Está en otra posición</span>
+    <span><i class="cuadrito gris"></i>No está</span>
+  </div>
+
+  {% if terminado %}
+    <form method="POST">
+      <button class="reiniciar" type="submit" name="accion" value="reiniciar">JUGAR DE NUEVO</button>
+    </form>
+  {% endif %}
+  <p class="nota">Tenés 5 intentos. Cada palabra debe tener 6 letras.</p>
+</main>
+</body>
+</html>
